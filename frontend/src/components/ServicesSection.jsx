@@ -98,16 +98,61 @@ const ServicesSection = () => {
               >
                 {/* Image Side */}
                 <div className="w-full lg:w-1/2">
-                  <div className="relative group overflow-hidden rounded-2xl shadow-2xl">
+                  <div 
+                    className="relative group overflow-hidden rounded-2xl shadow-2xl cursor-pointer"
+                    onClick={() => handleImageClick(index)}
+                  >
                     <img
-                      src={service.image}
-                      alt={service.category}
+                      src={service.images[activeImageIndex[index]]}
+                      alt={`${service.category} ${activeImageIndex[index] + 1}`}
                       className="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#6B1D3A]/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    {/* Navigation Arrows */}
+                    <button
+                      onClick={(e) => handlePrevImage(index, e)}
+                      className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-900 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 z-10"
+                      aria-label="Previous image"
+                    >
+                      <ChevronLeft size={24} />
+                    </button>
+                    <button
+                      onClick={(e) => handleNextImage(index, e)}
+                      className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-900 p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 z-10"
+                      aria-label="Next image"
+                    >
+                      <ChevronRight size={24} />
+                    </button>
+
+                    {/* Image Counter */}
+                    <div className="absolute top-4 right-4 bg-black/60 text-white px-3 py-1 rounded-full text-sm font-medium">
+                      {activeImageIndex[index] + 1} / {service.images.length}
+                    </div>
+
                     <div className="absolute bottom-0 left-0 right-0 p-8 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                       <CategoryIcon className="text-white mb-2" size={40} />
                       <h3 className="text-2xl font-bold text-white">{service.category}</h3>
+                      <p className="text-white/90 text-sm mt-2">Click to view more images</p>
+                    </div>
+
+                    {/* Image Indicators */}
+                    <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+                      {service.images.map((_, imgIndex) => (
+                        <button
+                          key={imgIndex}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveImageIndex(prev => ({ ...prev, [index]: imgIndex }));
+                          }}
+                          className={`h-2 rounded-full transition-all duration-300 ${
+                            imgIndex === activeImageIndex[index] 
+                              ? 'w-8 bg-white' 
+                              : 'w-2 bg-white/50 hover:bg-white/75'
+                          }`}
+                          aria-label={`View image ${imgIndex + 1}`}
+                        />
+                      ))}
                     </div>
                   </div>
                 </div>
