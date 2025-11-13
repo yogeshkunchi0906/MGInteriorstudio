@@ -1,12 +1,20 @@
-import React from 'react';
-import { Home, Building2, Palette, Hammer, Shield, Wrench } from 'lucide-react';
+import React, { useState } from 'react';
+import { Home, Building2, Palette, Hammer, Shield, Wrench, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const ServicesSection = () => {
+  const [activeImageIndex, setActiveImageIndex] = useState({ 0: 0, 1: 0 });
+
   const services = [
     {
       category: 'Interior Works',
       icon: Home,
-      image: 'https://images.unsplash.com/photo-1747992021633-762a63985d01?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxpbnRlcmlvciUyMGRlc2lnbiUyMHdvcmtzcGFjZXxlbnwwfHx8fDE3NjI5NDgyOTN8MA&ixlib=rb-4.1.0&q=85',
+      images: [
+        'https://images.unsplash.com/photo-1747992021633-762a63985d01?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxpbnRlcmlvciUyMGRlc2lnbiUyMHdvcmtzcGFjZXxlbnwwfHx8fDE3NjI5NDgyOTN8MA&ixlib=rb-4.1.0&q=85',
+        'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBpbnRlcmlvciUyMGRlc2lnbnxlbnwwfHx8fDE3NjMwMzExODl8MA&ixlib=rb-4.1.0&q=85',
+        'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBpbnRlcmlvciUyMGRlc2lnbnxlbnwwfHx8fDE3NjMwMzExODl8MA&ixlib=rb-4.1.0&q=85',
+        'https://images.unsplash.com/photo-1610177534644-34d881503b83?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBpbnRlcmlvciUyMGRlc2lnbnxlbnwwfHx8fDE3NjMwMzExODl8MA&ixlib=rb-4.1.0&q=85',
+        'https://images.unsplash.com/photo-1649083048770-82e8ffd80431?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBpbnRlcmlvciUyMGRlc2lnbnxlbnwwfHx8fDE3NjMwMzExODl8MA&ixlib=rb-4.1.0&q=85'
+      ],
       description: 'Complete interior design and execution services with our own manufacturing capabilities',
       offerings: [
         { icon: Palette, text: 'Custom Design Solutions' },
@@ -18,7 +26,12 @@ const ServicesSection = () => {
     {
       category: 'Construction',
       icon: Building2,
-      image: 'https://images.unsplash.com/photo-1599995903128-531fc7fb694b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxjb25zdHJ1Y3Rpb24lMjBzaXRlfGVufDB8fHx8MTc2Mjk0ODI4MXww&ixlib=rb-4.1.0&q=85',
+      images: [
+        'https://images.unsplash.com/photo-1599995903128-531fc7fb694b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxjb25zdHJ1Y3Rpb24lMjBzaXRlfGVufDB8fHx8MTc2Mjk0ODI4MXww&ixlib=rb-4.1.0&q=85',
+        'https://images.unsplash.com/photo-1609867271967-a82f85c48531?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxjb25zdHJ1Y3Rpb24lMjBwcm9qZWN0c3xlbnwwfHx8fDE3NjMwMzExOTV8MA&ixlib=rb-4.1.0&q=85',
+        'https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxjb25zdHJ1Y3Rpb24lMjBwcm9qZWN0c3xlbnwwfHx8fDE3NjMwMzExOTV8MA&ixlib=rb-4.1.0&q=85',
+        'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxjb25zdHJ1Y3Rpb24lMjBwcm9qZWN0c3xlbnwwfHx8fDE3NjMwMzExOTV8MA&ixlib=rb-4.1.0&q=85'
+      ],
       description: 'Comprehensive construction services delivering turnkey building solutions',
       offerings: [
         { icon: Palette, text: 'Architectural Design' },
@@ -30,6 +43,31 @@ const ServicesSection = () => {
       ]
     }
   ];
+
+  const handleImageClick = (serviceIndex) => {
+    setActiveImageIndex(prev => ({
+      ...prev,
+      [serviceIndex]: (prev[serviceIndex] + 1) % services[serviceIndex].images.length
+    }));
+  };
+
+  const handlePrevImage = (serviceIndex, e) => {
+    e.stopPropagation();
+    setActiveImageIndex(prev => ({
+      ...prev,
+      [serviceIndex]: prev[serviceIndex] === 0 
+        ? services[serviceIndex].images.length - 1 
+        : prev[serviceIndex] - 1
+    }));
+  };
+
+  const handleNextImage = (serviceIndex, e) => {
+    e.stopPropagation();
+    setActiveImageIndex(prev => ({
+      ...prev,
+      [serviceIndex]: (prev[serviceIndex] + 1) % services[serviceIndex].images.length
+    }));
+  };
 
   return (
     <section id="services" className="py-20 bg-white">
