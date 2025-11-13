@@ -4,10 +4,10 @@ import { Award, Users, Lightbulb, Target } from 'lucide-react';
 const AboutSection = () => {
   const directors = [
     {
-      name: 'Poorvika Gowda',
+      name: 'Manjunath M',
       role: 'Director',
-      image: 'https://customer-assets.emergentagent.com/job_mgdesign/artifacts/t2hmzpid_image.png',
-      description: 'With a passion for creating innovative and inspiring spaces, Poorvika Gowda leads MG Innovators with a vision to transform dreams into reality. Her expertise in both interior design and construction management has been instrumental in establishing the company as a trusted name in the industry, delivering exceptional results across residential and commercial projects.'
+      image: 'https://customer-assets.emergentagent.com/job_mgdesign/artifacts/3pf1u4gi_WhatsApp%20Image%202025-11-13%20at%2011.58.35%20AM.jpeg',
+      description: 'With a passion for creating innovative and inspiring spaces, Manjunath M leads MG Innovators with a vision to transform dreams into reality. His expertise in both interior design and construction management has been instrumental in establishing the company as a trusted name in the industry, delivering exceptional results across residential and commercial projects.'
     }
   ];
 
