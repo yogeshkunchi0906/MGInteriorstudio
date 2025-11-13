@@ -33,7 +33,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex items-center">
             <img 
-              src="https://customer-assets.emergentagent.com/job_mgdesign/artifacts/uct1danx_MG%20%281%29.png" 
+              src="https://customer-assets.emergentagent.com/job_mgdesign/artifacts/f7xgosrp_MG-removebg-preview_imgupscaler.ai_V1%28Fast%29_2K.png" 
               alt="MG Innovators" 
               className="h-16 w-auto md:h-20 md:w-auto object-contain cursor-pointer"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
